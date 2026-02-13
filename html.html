@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Kay Ate Shaira</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            color: #5d4037;
+        }
+
+        /* Floating Soft Petals */
+        .petal {
+            position: absolute;
+            background: #fff;
+            border-radius: 150% 0 150% 0;
+            opacity: 0.4;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .card {
+            width: 85%;
+            max-width: 450px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255,255,255,0.5);
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #8d6e63;
+            margin-bottom: 10px;
+        }
+
+        #typewriter {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            min-height: 100px;
+            margin-bottom: 25px;
+            color: #6d4c41;
+        }
+
+        .btn-greet {
+            background: #a1887f;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(161, 136, 127, 0.3);
+            display: none; /* Lalabas after typing */
+        }
+
+        .btn-greet:hover {
+            background: #8d6e63;
+            transform: translateY(-3px);
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="petals"></div>
+
+    <div class="card" id="mainCard">
+        <h1>Hi, Ate Shaira!</h1>
+        <div id="typewriter"></div>
+        <button class="btn-greet" id="greetBtn" onclick="celebrate()">Click me, Ate! ✨</button>
+    </div>
+
+    <div class="card hidden" id="successCard">
+        <h1 style="font-size: 2.5rem;">Happy Valentine's, Ate!</h1>
+        <p>Salamat sa pagiging best oldest sister. We appreciate you always! Stay blooming and beautiful. ❤️</p>
+        <div style="font-size: 50px;">🌸🍰☕</div>
+    </div>
+
+    <script>
+        // 1. Typewriter for Ate
+        const message = "Happy Valentine's Day sa aming paboritong panganay! Thank you for everything you do for us. You deserve all the love today!";
+        let i = 0;
+
+        function type() {
+            if (i < message.length) {
+                document.getElementById("typewriter").innerHTML += message.charAt(i);
+                i++;
+                setTimeout(type, 50);
+            } else {
+                document.getElementById("greetBtn").style.display = "inline-block";
+            }
+        }
+        window.onload = type;
+
+        // 2. Falling Petals
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.width = Math.random() * 20 + 10 + 'px';
+            petal.style.height = petal.style.width;
+            petal.style.animationDuration = Math.random() * 3 + 5 + 's';
+            document.getElementById('petals').appendChild(petal);
+            setTimeout(() => petal.remove(), 8000);
+        }
+        setInterval(createPetal, 300);
+
+        // 3. Simple Confetti Celebration
+        function celebrate() {
+            document.getElementById('mainCard').classList.add('hidden');
+            document.getElementById('successCard').classList.remove('hidden');
+            
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#d7ccc8', '#a1887f', '#ffffff']
+            });
+        }
+    </script>
+</body>
+</html>
